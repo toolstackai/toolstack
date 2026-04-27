@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolStack AI — Best AI Tools, Honestly Reviewed</title>
+<meta name="description" content="Honest reviews and rankings of the top AI tools for writing, design, coding, and automation. Find the best AI tools to 10x your productivity.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #7c5cfc;
+    --purple-light: rgba(124,92,252,0.12);
+    --purple-border: rgba(124,92,252,0.3);
+    --teal: #1d9e75;
+    --teal-light: rgba(29,158,117,0.12);
+    --amber: #ef9f27;
+    --bg: #0a0a0f;
+    --bg2: rgba(255,255,255,0.03);
+    --bg3: rgba(255,255,255,0.06);
+    --text: #e8e6f0;
+    --text2: rgba(232,230,240,0.5);
+    --text3: rgba(232,230,240,0.3);
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* background orbs */
+  body::before {
+    content: '';
+    position: fixed; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(124,92,252,0.12) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed; bottom: -100px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(29,158,117,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; text-decoration: none; color: var(--text); }
+  .logo span { color: var(--purple); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--text2); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-btn {
+    background: var(--purple); color: #fff; border: none;
+    padding: 0.55rem 1.3rem; border-radius: 100px;
+    font-size: 0.88rem; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; font-weight: 500; text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .nav-btn:hover { opacity: 0.85; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
+
+  /* ── HERO ── */
+  .hero { padding: 6rem 0 4rem; text-align: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--purple-light); border: 1px solid var(--purple-border);
+    color: #a78bfa; padding: 0.4rem 1.1rem; border-radius: 100px;
+    font-size: 0.8rem; margin-bottom: 2rem;
+  }
+  .badge-dot { width: 6px; height: 6px; background: var(--purple); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5.5vw, 4rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: normal; color: var(--purple); }
+  .hero-sub {
+    max-width: 560px; margin: 0 auto 2.5rem;
+    color: var(--text2); font-size: 1.1rem; line-height: 1.75; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--purple); color: #fff; border: none;
+    padding: 0.9rem 2.1rem; border-radius: 100px;
+    font-size: 1rem; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; font-weight: 500; text-decoration: none;
+    display: inline-block; transition: transform 0.2s, opacity 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-ghost {
+    background: transparent; color: var(--text2);
+    border: 1px solid var(--border2); padding: 0.9rem 2.1rem;
+    border-radius: 100px; font-size: 1rem; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; font-weight: 400; text-decoration: none;
+    display: inline-block; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: var(--text); }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex; justify-content: center; gap: 3rem;
+    padding: 3rem 0; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); margin: 3rem 0; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-n { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: #fff; }
+  .stat-l { font-size: 0.82rem; color: var(--text3); margin-top: 0.2rem; }
+
+  /* ── SECTION HEADER ── */
+  .sec-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.75rem; font-weight: 500; }
+  h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.75rem; }
+  .sec-sub { color: var(--text2); font-size: 1rem; line-height: 1.7; max-width: 500px; }
+
+  /* ── TOOLS GRID ── */
+  .tools-sec { padding: 4rem 0; }
+  .tools-header { margin-bottom: 3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+
+  .card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .card:hover { border-color: var(--purple-border); transform: translateY(-3px); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+  .ic-purple { background: rgba(124,92,252,0.15); }
+  .ic-teal   { background: rgba(29,158,117,0.15); }
+  .ic-amber  { background: rgba(239,159,39,0.15); }
+  .ic-pink   { background: rgba(212,83,126,0.15); }
+  .ic-blue   { background: rgba(55,138,221,0.15); }
+  .ic-red    { background: rgba(226,75,74,0.15); }
+
+  .tag { font-size: 0.7rem; padding: 0.28rem 0.75rem; border-radius: 100px; font-weight: 500; }
+  .tag-hot  { background: rgba(239,159,39,0.12); color: #f0a030; border: 1px solid rgba(239,159,39,0.2); }
+  .tag-new  { background: rgba(29,158,117,0.12); color: #1d9e75; border: 1px solid rgba(29,158,117,0.2); }
+  .tag-top  { background: var(--purple-light); color: #a78bfa; border: 1px solid var(--purple-border); }
+
+  .card-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .card-desc { font-size: 0.88rem; color: var(--text2); line-height: 1.65; margin-bottom: 1.25rem; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; }
+  .commission { font-size: 0.78rem; color: var(--text3); }
+  .commission strong { color: var(--teal); font-weight: 500; }
+  .card-btn {
+    font-size: 0.82rem; color: var(--purple);
+    background: var(--purple-light); border: 1px solid var(--purple-border);
+    padding: 0.4rem 1rem; border-radius: 100px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .card-btn:hover { background: rgba(124,92,252,0.22); }
+
+  /* ── HOW IT WORKS ── */
+  .how-sec { padding: 4rem 0; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+  .step { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--purple-border); margin-bottom: 0.75rem; }
+  .step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .step-text { font-size: 0.87rem; color: var(--text2); line-height: 1.65; }
+
+  /* ── CTA BANNER ── */
+  .cta-sec { padding: 4rem 0; }
+  .cta-box {
+    background: linear-gradient(135deg, rgba(124,92,252,0.1) 0%, rgba(29,158,117,0.07) 100%);
+    border: 1px solid var(--purple-border); border-radius: 20px;
+    padding: 4rem 2rem; text-align: center;
+  }
+  .cta-box h2 { margin-bottom: 0.75rem; }
+  .cta-box p { color: var(--text2); margin-bottom: 2rem; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .email-row { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .email-in {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border2);
+    color: var(--text); padding: 0.85rem 1.25rem; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; width: 290px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-in:focus { border-color: rgba(124,92,252,0.5); }
+  .email-in::placeholder { color: var(--text3); }
+
+  /* ── REVIEW ARTICLE ── */
+  .review-sec { padding: 4rem 0; }
+  .review-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem;
+  }
+  .review-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .review-score { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--amber); line-height: 1; }
+  .review-score-label { font-size: 0.78rem; color: var(--text3); margin-top: 0.2rem; }
+  .stars { color: var(--amber); font-size: 1.1rem; letter-spacing: 2px; }
+  .review-title { font-family: 'Syne', sans-serif; font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 800; margin-bottom: 0.5rem; }
+  .review-tagline { color: var(--text2); font-size: 1rem; line-height: 1.6; }
+  .review-divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+  .review-body h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin: 1.75rem 0 0.6rem; }
+  .review-body p { color: var(--text2); font-size: 0.95rem; line-height: 1.8; margin-bottom: 0.75rem; }
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .pros, .cons { background: var(--bg3); border-radius: 12px; padding: 1.25rem; }
+  .pros h4 { color: var(--teal); font-size: 0.85rem; font-weight: 500; margin-bottom: 0.75rem; letter-spacing: 0.06em; }
+  .cons h4 { color: #e24b4a; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.75rem; letter-spacing: 0.06em; }
+  .pros li, .cons li { font-size: 0.87rem; color: var(--text2); line-height: 1.6; margin-bottom: 0.4rem; list-style: none; padding-left: 1rem; position: relative; }
+  .pros li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-size: 0.8rem; }
+  .cons li::before { content: '✗'; position: absolute; left: 0; color: #e24b4a; font-size: 0.8rem; }
+  .verdict { background: var(--purple-light); border: 1px solid var(--purple-border); border-radius: 12px; padding: 1.25rem 1.5rem; margin-top: 1.5rem; }
+  .verdict-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #a78bfa; margin-bottom: 0.4rem; }
+  .verdict p { font-size: 0.92rem; color: var(--text); line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--text3); font-size: 0.82rem; flex-wrap: wrap; gap: 1rem;
+  }
+  footer a { color: var(--text3); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--text2); }
+  .footer-links { display: flex; gap: 1.5rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero > * { animation: fadeUp 0.6s ease both; }
+  .badge { animation-delay: 0.05s; }
+  h1 { animation-delay: 0.15s; }
+  .hero-sub { animation-delay: 0.25s; }
+  .hero-btns { animation-delay: 0.35s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    .nav-links, .nav-btn { display: none; }
+    .hamburger { display: flex; }
+    .pros-cons { grid-template-columns: 1fr; }
+    .stats { gap: 2rem; }
+    .review-card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#">tool<span>stack</span>.ai</a>
+    <ul class="nav-links">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#review">Reviews</a></li>
+      <li><a href="#how">How it works</a></li>
+    </ul>
+    <a class="nav-btn" href="#newsletter">Get free toolkit</a>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge"><span class="badge-dot"></span> Updated weekly · 87+ tools reviewed</div>
+    <h1>The best <em>AI tools</em><br>to 10x your output</h1>
+    <p class="hero-sub">Honest, no-hype reviews of the top AI tools for writing, design, coding and automation — so you never waste money on the wrong software.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#tools">Browse top tools</a>
+      <a class="btn-ghost" href="#newsletter">Get the free PDF guide</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-n">87+</div><div class="stat-l">Tools reviewed</div></div>
+    <div class="stat"><div class="stat-n">24k</div><div class="stat-l">Monthly readers</div></div>
+    <div class="stat"><div class="stat-n">$0</div><div class="stat-l">Always free to read</div></div>
+    <div class="stat"><div class="stat-n">4.9★</div><div class="stat-l">Reader satisfaction</div></div>
+  </div>
+
+  <!-- TOOLS -->
+  <section class="tools-sec" id="tools">
+    <div class="tools-header">
+      <div class="sec-label">Top picks this month</div>
+      <h2>Editor's recommended tools</h2>
+      <p class="sec-sub">Handpicked for quality, real-world value, and impact on your daily workflow.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="icon ic-purple">✍️</div>
+          <span class="tag tag-hot">Hot</span>
+        </div>
+        <div class="card-name">Jasper AI</div>
+        <div class="card-desc">The gold standard for AI copywriting. From blog posts to ad copy, Jasper saves hours per week with brand-consistent output and 50+ templates.</div>
+        <div class="card-foot">
+          <div class="commission">Earns <strong>30% recurring</strong></div>
+          <a class="card-btn" href="https://jasper.ai" target="_blank" rel="noopener">Try free →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="icon ic-teal">🧠</div>
+          <span class="tag tag-top">Top rated</span>
+        </div>
+        <div class="card-name">Notion AI</div>
+        <div class="card-desc">Think, plan, and write faster — all in one workspace. Notion AI turns rough notes into polished documents and summaries instantly.</div>
+        <div class="card-foot">
+          <div class="commission">Earns <strong>$5 per signup</strong></div>
+          <a class="card-btn" href="https://notion.so" target="_blank" rel="noopener">Try free →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="icon ic-blue">🎨</div>
+          <span class="tag tag-new">New</span>
+        </div>
+        <div class="card-name">Midjourney</div>
+        <div class="card-desc">Create jaw-dropping visuals from text prompts. The go-to AI image tool for marketers, creators, and designers who want to stand out.</div>
+        <div class="card-foot">
+          <div class="commission">Earns <strong>20% commission</strong></div>
+          <a class="card-btn" href="https://midjourney.com" target="_blank" rel="noopener">Try free →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="icon ic-amber">⚡</div>
+          <span class="tag tag-hot">Hot</span>
+        </div>
+        <div class="card-name">Make (Integromat)</div>
+        <div class="card-desc">Automate repetitive tasks between hundreds of apps using AI-powered visual workflows. No code needed — drag, drop, and profit.</div>
+        <div class="card-foot">
+          <div class="commission">Earns <strong>20% recurring</strong></div>
+          <a class="card-btn" href="https://make.com" target="_blank" rel="noopener">Try free →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="icon ic-pink">🎙️</div>
+          <span class="tag tag-top">Top rated</span>
+        </div>
+        <div class="card-name">Descript</div>
+        <div class="card-desc">Edit video and podcasts like a text document. AI removes filler words, generates captions, and even clones your voice for re-recording.</div>
+        <div class="card-foot">
+          <div class="commission">Earns <strong>15% recurring</strong></div>
+          <a class="card-btn" href="https://descript.com" target="_blank" rel="noopener">Try free →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="icon ic-red">🤖</div>
+          <span class="tag tag-new">New</span>
+        </div>
+        <div class="card-name">Cursor</div>
+        <div class="card-desc">The AI-first code editor taking developers by storm. Write, debug, and ship faster with Claude and GPT built directly into your workflow.</div>
+        <div class="card-foot">
+          <div class="commission">Earns <strong>$20 per referral</strong></div>
+          <a class="card-btn" href="https://cursor.sh" target="_blank" rel="noopener">Try free →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURED REVIEW -->
+  <section class="review-sec" id="review">
+    <div class="sec-label">Deep dive review</div>
+    <h2 style="margin-bottom:2rem;">This week's featured review</h2>
+    <div class="review-card">
+      <div class="review-meta">
+        <div>
+          <div class="review-score">9.1</div>
+          <div class="review-score-label">out of 10</div>
+        </div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="review-title">Jasper AI Review (2025)</div>
+          <div class="review-tagline">Is it still the best AI writing tool — or has it been overtaken?</div>
+        </div>
+      </div>
+      <hr class="review-divider">
+      <div class="review-body">
+        <p>I've been testing AI writing tools since 2021, and Jasper has consistently been the tool I recommend to serious content creators and marketing teams. But with so many competitors entering the space, I wanted to find out if it still holds up in 2025. Spoiler: it does — mostly.</p>
+
+        <h3>What is Jasper AI?</h3>
+        <p>Jasper is an AI writing assistant built specifically for marketers, bloggers, and businesses. Unlike general-purpose AI tools, Jasper is trained on marketing best practices and understands brand voice — which is its biggest differentiator. You can feed it your brand guidelines and it will write content that actually sounds like you.</p>
+
+        <h3>What I tested</h3>
+        <p>Over 30 days I used Jasper to write blog posts, email sequences, social media captions, product descriptions, and ad copy. I compared output quality, speed, accuracy, and value against competitors like Copy.ai, Writesonic, and Claude.</p>
+
+        <h3>The results</h3>
+        <p>Jasper produces some of the most polished long-form content I've seen from an AI tool. Its blog post templates are particularly impressive — it structures articles well, varies sentence length naturally, and rarely produces the robotic tone that plagues cheaper tools. For teams that need consistent brand voice at scale, nothing else comes close.</p>
+
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>PROS</h4>
+            <ul>
+              <li>Best-in-class brand voice consistency</li>
+              <li>50+ templates for every content type</li>
+              <li>Team collaboration features built in</li>
+              <li>Integrates with Surfer SEO</li>
+              <li>Chrome extension works everywhere</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>CONS</h4>
+            <ul>
+              <li>Expensive for solo creators ($49/mo+)</li>
+              <li>Occasionally repeats itself in long docs</li>
+              <li>Fact-checking still required</li>
+              <li>Learning curve for brand voice setup</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Pricing</h3>
+        <p>Jasper starts at $49/month for the Creator plan (1 user, 1 brand voice) and goes up to $125/month for the Pro plan with 5 users. There's a 7-day free trial with no credit card required. For teams producing high volumes of marketing content, the ROI is clear within the first week.</p>
+
+        <div class="verdict">
+          <div class="verdict-label">Final verdict</div>
+          <p>Jasper AI is the best choice for marketers and content teams who need consistent, brand-aligned writing at scale. It's not the cheapest option, but if content is a core part of your business, it pays for itself fast. Start with the free trial — you'll know within 48 hours if it's right for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-sec" id="how">
+    <div class="sec-label">Our process</div>
+    <h2>How we review tools</h2>
+    <p class="sec-sub">Every tool is tested hands-on for at least 30 days before we write a word.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">We buy and test it</div>
+        <div class="step-text">No free review copies. We pay for every subscription ourselves so our opinions are never influenced by the companies we review.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Real-world use cases</div>
+        <div class="step-text">We test each tool against actual work tasks — not toy examples. If it doesn't save time in the real world, we say so.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">We compare competitors</div>
+        <div class="step-text">Every review includes a comparison against the top 2–3 alternatives so you know exactly where each tool stands.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Honest verdict, always</div>
+        <div class="step-text">We earn affiliate commissions — but we'll still tell you when a tool isn't worth it. Our readers' trust is worth more than any commission.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER CTA -->
+  <section class="cta-sec" id="newsletter">
+    <div class="cta-box">
+      <div class="sec-label">Free resource</div>
+      <h2>Get the 2025 AI toolkit</h2>
+      <p>20 free AI tools that replace $500/month in software. Delivered straight to your inbox — no spam, ever.</p>
+      <div class="email-row">
+        <input class="email-in" type="email" placeholder="your@email.com" />
+        <button class="btn-primary" onclick="handleSignup()">Send it free</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2025 ToolStack AI — <em>Affiliate disclosure: we may earn a commission at no cost to you.</em></div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Disclosure</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function handleSignup() {
+    const input = document.querySelector('.email-in');
+    const val = input.value.trim();
+    if (!val || !val.includes('@')) {
+      input.style.borderColor = 'rgba(226,75,74,0.6)';
+      input.placeholder = 'Please enter a valid email';
+      setTimeout(() => { input.style.borderColor = ''; input.placeholder = 'your@email.com'; }, 2000);
+      return;
+    }
+    input.value = '';
+    input.placeholder = '🎉 Check your inbox!';
+    setTimeout(() => { input.placeholder = 'your@email.com'; }, 4000);
+  }
+
+  document.querySelector('.email-in').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleSignup();
+  });
+</script>
+
+</body>
+</html>
